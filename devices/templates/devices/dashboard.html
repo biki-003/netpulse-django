@@ -1,0 +1,14 @@
+{% extends "devices/base.html" %}
+{% block title %}Overview | NetPulse{% endblock %}
+{% block content %}
+<section class="cards" aria-label="Inventory summary">
+  <article class="card"><span>Total devices</span><strong>{{ totals.total }}</strong></article>
+  <article class="card"><span>Online</span><strong>{{ totals.online }}</strong></article>
+  <article class="card"><span>Offline</span><strong>{{ totals.offline }}</strong></article>
+  <article class="card"><span>Locations</span><strong>{{ totals.locations }}</strong></article>
+</section>
+<section class="panel"><h2>Network inventory</h2><p class="muted">Live counts from the NetPulse database.</p>
+  <a class="button" href="{% url 'admin:devices_device_add' %}">Add Device</a>
+  <a class="button" href="{% url 'device_list' %}">Browse inventory</a>
+</section>
+{% endblock %}

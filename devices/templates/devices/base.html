@@ -1,0 +1,30 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>{% block title %}NetPulse{% endblock %}</title>
+  <style>
+    :root{font-family:system-ui,-apple-system,"Segoe UI",sans-serif;color:#14233b;background:#f2f6fb}
+    *{box-sizing:border-box}body{margin:0}.wrap{max-width:1180px;margin:auto;padding:42px 22px}
+    header{display:flex;justify-content:space-between;align-items:center;margin-bottom:26px}
+    h1,h2{color:#142f53}h1{margin:0}a{color:#2469c8;text-decoration:none}
+    .nav{display:flex;gap:18px}.cards{display:grid;grid-template-columns:repeat(4,1fr);gap:16px;margin:22px 0}
+    .card,.panel{background:#fff;border:1px solid #e1e9f2;border-radius:12px;padding:20px;box-shadow:0 6px 20px #16345a0a}
+    .card span{display:block;color:#63758d}.card strong{display:block;font-size:2rem;margin-top:8px;color:#1d579d}
+    .panel{margin-top:20px}.table-wrap{overflow:auto}table{width:100%;border-collapse:collapse}
+    th,td{text-align:left;padding:12px;border-bottom:1px solid #eaf0f6;white-space:nowrap}
+    th{color:#63758d;font-size:.84rem}.pill{padding:4px 9px;border-radius:99px;background:#e2f7ed;color:#14764a}
+    .pill.offline{background:#fff0e9;color:#b3482e}form{display:flex;gap:10px;align-items:end;flex-wrap:wrap}
+    label{display:grid;gap:5px;color:#53657d;font-size:.86rem}input,select,button{padding:9px;border:1px solid #cbd7e5;border-radius:7px;font:inherit}
+    button,.button{background:#2469c8;color:#fff;border:0;cursor:pointer;padding:10px 14px;border-radius:7px}
+    .muted{color:#63758d}@media(max-width:700px){.cards{grid-template-columns:repeat(2,1fr)}header{align-items:flex-start;gap:16px;flex-direction:column}}
+  </style>
+</head>
+<body><main class="wrap">
+  <header><div><h1>NetPulse</h1><span class="muted">Network operations dashboard</span></div>
+    <nav class="nav"><a href="{% url 'dashboard' %}">Overview</a><a href="{% url 'device_list' %}">Inventory</a><a href="{% url 'admin:devices_device_changelist' %}">Admin</a></nav>
+  </header>
+  {% block content %}{% endblock %}
+</main></body>
+</html>
